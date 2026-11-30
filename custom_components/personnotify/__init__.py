@@ -60,6 +60,10 @@ async def createEntry(hass: HomeAssistant, person_entity):
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     _LOGGER.info(f"The {__name__} component is ready!")
 
+    # Start tracking event contexts now so automation-triggered calls can be
+    # traced back to a user from the first call on.
+    WhoDid(hass=hass)
+
     personList = hass.states.async_entity_ids(domain_filter="person")
 
     notify_entries = hass.config_entries.async_entries(domain="group")

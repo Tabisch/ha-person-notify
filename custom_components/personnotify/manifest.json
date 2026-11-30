@@ -5,7 +5,7 @@
     "@tabisch"
   ],
   "requirements": [
-    "hawhodid"
+    "hawhodid==0.0.2"
   ],
   "integration_type": "helper",
   "documentation": "https://github.com/Tabisch/ha-person-notify",
