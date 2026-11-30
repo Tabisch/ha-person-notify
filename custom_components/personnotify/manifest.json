@@ -4,8 +4,8 @@
   "codeowners": [
     "@tabisch"
   ],
+  "config_flow": true,
   "dependencies": [
-    "group",
     "person"
   ],
   "documentation": "https://github.com/Tabisch/ha-person-notify",
@@ -15,5 +15,6 @@
   "requirements": [
     "hawhodid==0.0.2"
   ],
-  "version": "0.0.5"
+  "single_config_entry": true,
+  "version": "0.1.0"
 }
