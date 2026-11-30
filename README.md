@@ -4,6 +4,7 @@ This integration has the goal to provides a more user/person centric way of noti
 
 ## Features
 - Auto create notify groups for each person, that is tied back to the user.
+- Groups stay in sync with your persons: adding a person (linked to a user) creates its group, renaming the person renames the group, and deleting the person or unlinking its user removes the group. No restart needed.
 - Action sendmessagedynamic: Send a message to the user, that was responsible for triggering an automation.
 
 ## Setup
@@ -20,8 +21,6 @@ The action should figure out, where to send the message.
 <img width="1357" height="510" alt="image" src="https://github.com/user-attachments/assets/5dd69d4b-62ef-4e85-87ed-6b3e48ac2d58" />
 
 ## TODOs
-- Create group on person creation (Groups for users are only created at startup, so if you create a new user you have to restart the instance.)
-- Implement deleting group of deleted person enitity
 - Implement Config_flow
 
 ## Implementation
