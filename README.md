@@ -10,7 +10,7 @@ This integration has the goal to provides a more user/person centric way of noti
 
 ## Setup
 Add the integration under Settings > Devices & services > Add integration > personnotify. \
-`personnotify:` in your configuration.yaml still works and sets the integration up the same way.
+`personnotify:` in configuration.yaml is deprecated and will be removed in a future version. It is still imported into the integration for now, and Home Assistant shows a repair warning until you remove it.
 
 ## How to use
 ### Notify entities

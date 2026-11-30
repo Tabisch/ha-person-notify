@@ -8,9 +8,9 @@ from hawhodid import WhoDid
 
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import DOMAIN as HOMEASSISTANT_DOMAIN, HomeAssistant, ServiceCall
 import homeassistant.helpers.config_validation as cv
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
@@ -36,9 +36,27 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     # traced back to a user from the first call on.
     WhoDid(hass=hass)
 
-    # `personnotify:` in configuration.yaml still works: it sets up the
-    # config entry, which can also be added from the UI.
+    # `personnotify:` in configuration.yaml still works for now: it sets up
+    # the config entry, and a repair issue asks to remove it from YAML.
     if DOMAIN in config:
+        _LOGGER.warning(
+            "Setting up personnotify in configuration.yaml is deprecated and will "
+            "be removed in a future version. It has been imported into a config "
+            "entry; remove `personnotify:` from configuration.yaml"
+        )
+        ir.async_create_issue(
+            hass,
+            HOMEASSISTANT_DOMAIN,
+            f"deprecated_yaml_{DOMAIN}",
+            is_fixable=False,
+            issue_domain=DOMAIN,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="deprecated_yaml",
+            translation_placeholders={
+                "domain": DOMAIN,
+                "integration_title": "Person notify",
+            },
+        )
         hass.async_create_task(
             hass.config_entries.flow.async_init(
                 DOMAIN, context={"source": SOURCE_IMPORT}, data={}
