@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Person notify",
+        "description": "Creates a notify entity for every person that is linked to a user. It sends to the notify entities and mobile apps of the person's devices, plus any targets you pick in the options."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Person notify is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notify targets",
+        "description": "Pick extra notify entities for each person ({persons}).",
+        "data": {
+          "auto_targets": "Also send to the person's devices"
+        },
+        "data_description": {
+          "auto_targets": "Notify entities and mobile apps on the devices of the person's device trackers."
+        }
+      }
+    }
+  }
+}
