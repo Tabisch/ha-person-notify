@@ -6,6 +6,7 @@ This integration has the goal to provides a more user/person centric way of noti
 - A notify entity for every person that is linked to a user (for example `notify.alice`).
   - It stays in sync with your persons: adding, renaming or deleting a person (or unlinking its user) updates the entities right away, no restart needed.
   - Messages go to the notify entities and mobile apps on the devices of the person's device trackers, plus any extra notify entities you pick in the options.
+  - A phone that has both a mobile app notify entity and a `notify.mobile_app_*` action gets the message once, through the entity.
 - Action sendmessagedynamic: Send a message to the user, that was responsible for triggering an automation.
 
 ## Setup

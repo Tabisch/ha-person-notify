@@ -147,10 +147,13 @@ class PersonNotifyEntity(NotifyEntity):
         services: list[str] = []
 
         if options.get(CONF_AUTO_TARGETS, True):
-            device_entity_ids, services = device_targets(self.hass, self._person)
+            device_entity_ids, services, app_services = device_targets(
+                self.hass, self._person
+            )
             entity_ids += [e for e in device_entity_ids if e not in entity_ids]
-            # Don't send twice through an ha-notify-conversion wrapper.
-            wrapped = converted_entity_ids(self.hass, services)
+            # Don't send twice through an ha-notify-conversion wrapper of a
+            # mobile app service, even when the app's entity is used instead.
+            wrapped = converted_entity_ids(self.hass, app_services)
             entity_ids = [e for e in entity_ids if e not in wrapped]
 
         # Never send to ourselves.

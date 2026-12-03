@@ -44,17 +44,22 @@ def linked_persons(hass: HomeAssistant) -> list[State]:
 
 def device_targets(
     hass: HomeAssistant, person: State
-) -> tuple[list[str], list[str]]:
+) -> tuple[list[str], list[str], list[str]]:
     """Find notify targets on the devices behind a person's device trackers.
 
-    Returns (notify entity ids, legacy notify service names). Legacy services
-    cover the mobile app, which still exposes notify services, not entities.
+    Returns (notify entity ids, legacy notify service names, all mobile app
+    service names found). Legacy services cover mobile apps that have no notify
+    entity of their own. Newer mobile apps have both an entity and a service
+    that reach the same phone, so only the entity is used for those.
     """
     ent_reg = er.async_get(hass)
     dev_reg = dr.async_get(hass)
 
     entity_ids: list[str] = []
     services: list[str] = []
+    found_services: list[str] = []
+    # Config entries whose notify entity is already among entity_ids.
+    entries_with_entity: set[str] = set()
 
     for tracker_id in person.attributes.get(ATTR_DEVICE_TRACKERS, []):
         tracker = ent_reg.async_get(tracker_id)
@@ -62,8 +67,12 @@ def device_targets(
             continue
 
         for entity in er.async_entries_for_device(ent_reg, tracker.device_id):
-            if entity.domain == NOTIFY_DOMAIN and entity.entity_id not in entity_ids:
+            if entity.domain != NOTIFY_DOMAIN:
+                continue
+            if entity.entity_id not in entity_ids:
                 entity_ids.append(entity.entity_id)
+            if entity.config_entry_id is not None:
+                entries_with_entity.add(entity.config_entry_id)
 
         device = dev_reg.async_get(tracker.device_id)
         if device is None:
@@ -76,12 +85,16 @@ def device_targets(
             if not device_name:
                 continue
             service = f"{MOBILE_APP_DOMAIN}_{slugify(device_name)}"
-            if service not in services and hass.services.has_service(
+            if service in found_services or not hass.services.has_service(
                 NOTIFY_DOMAIN, service
             ):
+                continue
+            found_services.append(service)
+            # The app's notify entity sends to the same phone.
+            if entry_id not in entries_with_entity:
                 services.append(service)
 
-    return entity_ids, services
+    return entity_ids, services, found_services
 
 
 def converted_entity_ids(hass: HomeAssistant, services: list[str]) -> set[str]:
